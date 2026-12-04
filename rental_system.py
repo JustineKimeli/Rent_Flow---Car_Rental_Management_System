@@ -1,6 +1,6 @@
 # Rental_System.py
 # Abstraction
-from Rental import Rental
+from rental import Rental
 from vehicle import SUV, LuxuryCar, EconomyCar
 
 
@@ -29,7 +29,9 @@ class CarRentalSystem:
         return next((c for c in self.customers if c.customer_id ==customer_id), None)
 
     def show_available_vehicles(self):
+        print("="*50)
         print("Available Vehicles")
+        print("="*50)
         for v in self.vehicles:
             if v.is_available():
                 v.display_details()
@@ -54,14 +56,27 @@ class CarRentalSystem:
     def return_vehicle(self, rental, actual_days, damage_charge=0):
         if rental.status != "ACTIVE":
             raise ValueError("Rental not active.")
+
+        print("Status before return:", rental.status)
+
         rental.complete_rental(actual_days, damage_charge)
+
+        print("Status after completion:", rental.status)
+        
         rental.vehicle.mark_as_available()
 
     def process_payment(self, payment):
+        if payment.rental.status != "COMPLETED":
+            raise ValueError(
+                "Payment cannot be processed before rental completion."
+            )
+        
         success = payment.process_payment()
         if success:
             self.__revenue += payment.amount
             self.payments.append(payment)
+
+        return success
 
 
     @property
@@ -70,7 +85,7 @@ class CarRentalSystem:
 
     def generate_report(self):
         print("=====================================")
-        print(f"    {self.name.upper()} MANAGEMENT REPORT")
+        print(f"{self.name.upper()} MANAGEMENT REPORT")
         print("=====================================")
         print(f"Total Vehicles:              {len(self.vehicles)}")
         print(f"Available Vehicles:          {sum(v.is_available() for v in self.vehicles)}")

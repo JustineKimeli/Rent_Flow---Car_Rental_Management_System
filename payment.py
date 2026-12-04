@@ -5,6 +5,11 @@ import random, string
 # Parent Class 
 class Payment(ABC):
     def __init__(self,rental):
+        if rental.status != "COMPLETED":
+            raise ValueError(
+                "Cannot create payment before rental completion."
+            )
+        
         if rental.is_paid():
             raise ValueError("Rental already paid.")
         self.rental = rental

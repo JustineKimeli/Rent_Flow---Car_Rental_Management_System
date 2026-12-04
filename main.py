@@ -1,7 +1,7 @@
 from vehicle import EconomyCar,SUV, LuxuryCar
-from Customer import Customer
-from Payment import MpesaPayment
-from Rental_system import CarRentalSystem
+from customer import Customer
+from payment import MpesaPayment
+from rental_system import CarRentalSystem
 
 
 system = CarRentalSystem("SafariDrive Rentals")
@@ -34,8 +34,14 @@ try:
 except ValueError as error:
     print(f"Error: {error}")
 
-# Return the vehicle 2 days late
+# Return the vehicle 6 days 
 system.return_vehicle(rental1, actual_days =6)
+rental1.display_rental_details()
+
+# Inspecting rental status
+print("Status in main.py:", rental1.status)
+
+# Process M-Pesa payment
 payment1 = MpesaPayment(rental1, "0718583206")
 system.process_payment(payment1)
 
