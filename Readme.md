@@ -58,19 +58,30 @@ As the SafariDrive fleet grows, staff struggle to answer simple questions by han
 ## Project Structure
 
 ```
-rentflow/
-├── main.py                    # Menu- demo
-├── Rental_Car_Flow/
-│   ├── __init__.py
-│   ├── Vehicle.py             # Vehicle, Saloon, SUV, Van
-│   ├── Customer.py            # Customer
-│   ├── Rental.py              # Rental
-│   ├── Payment.py             # Payment
-│   └── Rental_System.py       # RentFlow (reports and operations)
-└── Readme.md
+Rental_Car_Flow/
+│
+├── main.py                  # Main program entry point
+├── vehicle.py               # Vehicle classes and rental cost calculations
+├── customer.py              # Customer class and customer details
+├── rental.py                # Rental management, fees and receipts
+├── payment.py               # Payment classes (M-Pesa, Card and Cash)
+├── rental_system.py         # Main car rental system operations
+│
+├── tests/
+│   └── test_rental.py       # Unit tests for rental functionality
+│
+├── screenshots/
+│   └── rental_system.png    # Screenshot of the program execution
+│
+├── .gitignore               # Files and folders excluded from Git
+└── Readme.md                # Project documentation
+
+```            
 
 
-** Business Rules **
+
+
+## Business Rules
 
 A vehicle can be rented only if its status is available.
 Rental cost = number of days × daily rate (a part day counts as a full day).
@@ -81,9 +92,9 @@ A vehicle becomes available again as soon as it is returned.
 
 
 
-** Conclusion **
+# Conclusion
 
 RentFlow shows how Object-Oriented Programming can turn the scattered notebooks and spreadsheets at SafariDrive Rentals into one organized, reliable system. Modelling real-world things as objects (vehicles, customers, rentals and payments), the program answers staff questions about availability, who has which car, how long it has been out, what is owed, whether it came back late, and how much money the business has made.
 
----
+
 
